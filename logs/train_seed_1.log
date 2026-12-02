@@ -1,0 +1,93 @@
+[seed_1] train 3123 valid 390 test 391 | torch 2.8.0+cu129 transformers 5.25.0 | cuda True
+Loading weights:   0%|          | 0/486 [00:00<?, ?it/s]Loading weights: 100%|██████████| 486/486 [00:00<00:00, 13310.03it/s]
+[transformers] [1mEsmForSequenceClassification LOAD REPORT[0m from: facebook/esm2_t30_150M_UR50D
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[seed_1] member 0 seed 20261127: AUROC fp32 99.61 | fp16 reloaded 99.61 | epochs 8 (best 2) | 927s
+Loading weights:   0%|          | 0/486 [00:00<?, ?it/s]Loading weights: 100%|██████████| 486/486 [00:00<00:00, 12720.80it/s]
+[transformers] [1mEsmForSequenceClassification LOAD REPORT[0m from: facebook/esm2_t30_150M_UR50D
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[seed_1] member 1 seed 11: AUROC fp32 99.88 | fp16 reloaded 99.88 | epochs 10 (best 4) | 2073s
+Loading weights:   0%|          | 0/486 [00:00<?, ?it/s]Loading weights: 100%|██████████| 486/486 [00:00<00:00, 13855.57it/s]
+[transformers] [1mEsmForSequenceClassification LOAD REPORT[0m from: facebook/esm2_t30_150M_UR50D
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[seed_1] member 2 seed 23: AUROC fp32 99.83 | fp16 reloaded 99.83 | epochs 11 (best 5) | 3333s
+Loading weights:   0%|          | 0/486 [00:00<?, ?it/s]Loading weights: 100%|██████████| 486/486 [00:00<00:00, 13877.46it/s]
+[transformers] [1mEsmForSequenceClassification LOAD REPORT[0m from: facebook/esm2_t30_150M_UR50D
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[seed_1] member 3 seed 37: AUROC fp32 99.65 | fp16 reloaded 99.65 | epochs 13 (best 7) | 4770s
+Loading weights:   0%|          | 0/486 [00:00<?, ?it/s]Loading weights: 100%|██████████| 486/486 [00:00<00:00, 14164.04it/s]
+[transformers] [1mEsmForSequenceClassification LOAD REPORT[0m from: facebook/esm2_t30_150M_UR50D
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[seed_1] member 4 seed 41: AUROC fp32 99.79 | fp16 reloaded 99.79 | epochs 8 (best 2) | 5152s
+[seed_1] ENSEMBLE of 5: fp32 99.85 | fp16 reloaded 99.85
+[done]

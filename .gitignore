@@ -1,0 +1,3 @@
+weights/seed_*/
+assets/*.tar
+__pycache__/

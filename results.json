@@ -1,0 +1,525 @@
+{
+ "run": {
+  "date": "2026-12-03",
+  "task": "PepBenchmark nc-hemolytic (PepBenchData-50), official ecfp_split seed_0..seed_4, test AUROC x100",
+  "base_model": "facebook/esm2_t30_150M_UR50D @ a695f6045e2e32885fa60af20c13cb35398ce30c",
+  "versions": {
+   "torch": "2.8.0+cu129",
+   "transformers": "5.25.0",
+   "numpy": "2.3.2"
+  },
+  "unit": "5-model seed ensemble per split (percentile-rank average), 25 models in total",
+  "environment_note": "1x NVIDIA H100 80GB (a disposable pod, now deleted); python 3.11.13, torch 2.8.0+cu129, transformers 5.25.0, safetensors 0.8.0, numpy 2.3.2; USE_HUB_KERNELS=NO (no Hub kernel code); five fold processes shared the one GPU. A first launch crashed in 3 of 5 processes on a Hub kernel download/rate limit before producing any result; amendment recorded in PROTOCOL.md; the run reported here is the second launch, the only one that produced results.",
+  "training_seconds_per_split": {
+   "seed_0": 4705,
+   "seed_1": 5152,
+   "seed_2": 4982,
+   "seed_3": 5104,
+   "seed_4": 4710
+  }
+ },
+ "acceptance": {
+  "rule": "mean ensemble AUROC over the 5 splits within 1.0 of 99.26 (98.26 to 100.26), fp32 scores of the training run",
+  "recorded": {
+   "mean": 99.26,
+   "sd": 0.44
+  },
+  "measured_mean": 99.26,
+  "measured_sd": 0.44,
+  "difference_to_recorded": 0.0,
+  "accepted": true,
+  "fp16_reloaded_mean": 99.26,
+  "fp16_reloaded_sd": 0.44,
+  "fp16_minus_fp32_mean": 0.0
+ },
+ "per_split": {
+  "seed_0": {
+   "n_test": 391,
+   "n_test_positive": 71,
+   "ensemble_auroc_fp32": 99.17,
+   "ensemble_auprc_fp32": 97.45,
+   "ensemble_auroc_fp16_reloaded": 99.17,
+   "ensemble_auprc_fp16_reloaded": 97.45,
+   "recorded_C633_tuned_auroc": 99.17,
+   "members": [
+    {
+     "seed": 20261127,
+     "auroc_fp32": 98.78,
+     "auprc_fp32": 96.69,
+     "auroc_fp16_reloaded": 98.79,
+     "epochs_run": 7,
+     "best_epoch_index": 1,
+     "best_valid_loss": 0.11088
+    },
+    {
+     "seed": 11,
+     "auroc_fp32": 99.28,
+     "auprc_fp32": 97.77,
+     "auroc_fp16_reloaded": 99.28,
+     "epochs_run": 9,
+     "best_epoch_index": 3,
+     "best_valid_loss": 0.08446
+    },
+    {
+     "seed": 23,
+     "auroc_fp32": 98.95,
+     "auprc_fp32": 96.8,
+     "auroc_fp16_reloaded": 98.95,
+     "epochs_run": 7,
+     "best_epoch_index": 1,
+     "best_valid_loss": 0.09841
+    },
+    {
+     "seed": 37,
+     "auroc_fp32": 98.91,
+     "auprc_fp32": 96.93,
+     "auroc_fp16_reloaded": 98.91,
+     "epochs_run": 7,
+     "best_epoch_index": 1,
+     "best_valid_loss": 0.11675
+    },
+    {
+     "seed": 41,
+     "auroc_fp32": 98.56,
+     "auprc_fp32": 96.65,
+     "auroc_fp16_reloaded": 98.56,
+     "epochs_run": 11,
+     "best_epoch_index": 5,
+     "best_valid_loss": 0.13455
+    }
+   ],
+   "train_seconds": 4705
+  },
+  "seed_1": {
+   "n_test": 391,
+   "n_test_positive": 56,
+   "ensemble_auroc_fp32": 99.85,
+   "ensemble_auprc_fp32": 99.24,
+   "ensemble_auroc_fp16_reloaded": 99.85,
+   "ensemble_auprc_fp16_reloaded": 99.24,
+   "recorded_C633_tuned_auroc": 99.85,
+   "members": [
+    {
+     "seed": 20261127,
+     "auroc_fp32": 99.61,
+     "auprc_fp32": 98.47,
+     "auroc_fp16_reloaded": 99.61,
+     "epochs_run": 8,
+     "best_epoch_index": 2,
+     "best_valid_loss": 0.09351
+    },
+    {
+     "seed": 11,
+     "auroc_fp32": 99.88,
+     "auprc_fp32": 99.37,
+     "auroc_fp16_reloaded": 99.88,
+     "epochs_run": 10,
+     "best_epoch_index": 4,
+     "best_valid_loss": 0.09918
+    },
+    {
+     "seed": 23,
+     "auroc_fp32": 99.83,
+     "auprc_fp32": 99.22,
+     "auroc_fp16_reloaded": 99.83,
+     "epochs_run": 11,
+     "best_epoch_index": 5,
+     "best_valid_loss": 0.08742
+    },
+    {
+     "seed": 37,
+     "auroc_fp32": 99.65,
+     "auprc_fp32": 98.69,
+     "auroc_fp16_reloaded": 99.65,
+     "epochs_run": 13,
+     "best_epoch_index": 7,
+     "best_valid_loss": 0.1094
+    },
+    {
+     "seed": 41,
+     "auroc_fp32": 99.79,
+     "auprc_fp32": 98.97,
+     "auroc_fp16_reloaded": 99.79,
+     "epochs_run": 8,
+     "best_epoch_index": 2,
+     "best_valid_loss": 0.10489
+    }
+   ],
+   "train_seconds": 5152
+  },
+  "seed_2": {
+   "n_test": 391,
+   "n_test_positive": 56,
+   "ensemble_auroc_fp32": 99.14,
+   "ensemble_auprc_fp32": 98.16,
+   "ensemble_auroc_fp16_reloaded": 99.14,
+   "ensemble_auprc_fp16_reloaded": 98.16,
+   "recorded_C633_tuned_auroc": 99.14,
+   "members": [
+    {
+     "seed": 20261127,
+     "auroc_fp32": 99.13,
+     "auprc_fp32": 97.54,
+     "auroc_fp16_reloaded": 99.13,
+     "epochs_run": 7,
+     "best_epoch_index": 1,
+     "best_valid_loss": 0.06681
+    },
+    {
+     "seed": 11,
+     "auroc_fp32": 98.56,
+     "auprc_fp32": 97.78,
+     "auroc_fp16_reloaded": 98.56,
+     "epochs_run": 8,
+     "best_epoch_index": 2,
+     "best_valid_loss": 0.05909
+    },
+    {
+     "seed": 23,
+     "auroc_fp32": 99.74,
+     "auprc_fp32": 98.85,
+     "auroc_fp16_reloaded": 99.74,
+     "epochs_run": 7,
+     "best_epoch_index": 1,
+     "best_valid_loss": 0.07411
+    },
+    {
+     "seed": 37,
+     "auroc_fp32": 99.45,
+     "auprc_fp32": 98.74,
+     "auroc_fp16_reloaded": 99.45,
+     "epochs_run": 14,
+     "best_epoch_index": 8,
+     "best_valid_loss": 0.05455
+    },
+    {
+     "seed": 41,
+     "auroc_fp32": 98.14,
+     "auprc_fp32": 97.02,
+     "auroc_fp16_reloaded": 98.14,
+     "epochs_run": 9,
+     "best_epoch_index": 3,
+     "best_valid_loss": 0.04696
+    }
+   ],
+   "train_seconds": 4982
+  },
+  "seed_3": {
+   "n_test": 391,
+   "n_test_positive": 59,
+   "ensemble_auroc_fp32": 99.49,
+   "ensemble_auprc_fp32": 97.95,
+   "ensemble_auroc_fp16_reloaded": 99.49,
+   "ensemble_auprc_fp16_reloaded": 97.95,
+   "recorded_C633_tuned_auroc": 99.49,
+   "members": [
+    {
+     "seed": 20261127,
+     "auroc_fp32": 99.02,
+     "auprc_fp32": 97.28,
+     "auroc_fp16_reloaded": 99.02,
+     "epochs_run": 11,
+     "best_epoch_index": 5,
+     "best_valid_loss": 0.08275
+    },
+    {
+     "seed": 11,
+     "auroc_fp32": 99.59,
+     "auprc_fp32": 98.41,
+     "auroc_fp16_reloaded": 99.59,
+     "epochs_run": 11,
+     "best_epoch_index": 5,
+     "best_valid_loss": 0.06017
+    },
+    {
+     "seed": 23,
+     "auroc_fp32": 99.56,
+     "auprc_fp32": 98.12,
+     "auroc_fp16_reloaded": 99.56,
+     "epochs_run": 8,
+     "best_epoch_index": 2,
+     "best_valid_loss": 0.07816
+    },
+    {
+     "seed": 37,
+     "auroc_fp32": 98.95,
+     "auprc_fp32": 96.86,
+     "auroc_fp16_reloaded": 98.95,
+     "epochs_run": 7,
+     "best_epoch_index": 1,
+     "best_valid_loss": 0.07331
+    },
+    {
+     "seed": 41,
+     "auroc_fp32": 98.88,
+     "auprc_fp32": 96.86,
+     "auroc_fp16_reloaded": 98.88,
+     "epochs_run": 11,
+     "best_epoch_index": 5,
+     "best_valid_loss": 0.07845
+    }
+   ],
+   "train_seconds": 5104
+  },
+  "seed_4": {
+   "n_test": 391,
+   "n_test_positive": 58,
+   "ensemble_auroc_fp32": 98.67,
+   "ensemble_auprc_fp32": 95.73,
+   "ensemble_auroc_fp16_reloaded": 98.67,
+   "ensemble_auprc_fp16_reloaded": 95.73,
+   "recorded_C633_tuned_auroc": 98.67,
+   "members": [
+    {
+     "seed": 20261127,
+     "auroc_fp32": 97.82,
+     "auprc_fp32": 93.44,
+     "auroc_fp16_reloaded": 97.82,
+     "epochs_run": 6,
+     "best_epoch_index": 0,
+     "best_valid_loss": 0.08813
+    },
+    {
+     "seed": 11,
+     "auroc_fp32": 98.58,
+     "auprc_fp32": 95.99,
+     "auroc_fp16_reloaded": 98.58,
+     "epochs_run": 10,
+     "best_epoch_index": 4,
+     "best_valid_loss": 0.08168
+    },
+    {
+     "seed": 23,
+     "auroc_fp32": 99.11,
+     "auprc_fp32": 96.21,
+     "auroc_fp16_reloaded": 99.11,
+     "epochs_run": 8,
+     "best_epoch_index": 2,
+     "best_valid_loss": 0.0764
+    },
+    {
+     "seed": 37,
+     "auroc_fp32": 97.42,
+     "auprc_fp32": 94.4,
+     "auroc_fp16_reloaded": 97.42,
+     "epochs_run": 9,
+     "best_epoch_index": 3,
+     "best_valid_loss": 0.07113
+    },
+    {
+     "seed": 41,
+     "auroc_fp32": 98.65,
+     "auprc_fp32": 95.52,
+     "auroc_fp16_reloaded": 98.65,
+     "epochs_run": 8,
+     "best_epoch_index": 2,
+     "best_valid_loss": 0.06995
+    }
+   ],
+   "train_seconds": 4710
+  }
+ },
+ "single_model": {
+  "first_member_per_split_mean_sd": [
+   98.87,
+   0.66
+  ],
+  "all_25_models_mean_sd": [
+   99.03,
+   0.64
+  ],
+  "all_25_models_min_max": [
+   97.42,
+   99.88
+  ]
+ },
+ "baselines_and_paired": {
+  "baselines": {
+   "lightgbm": {
+    "per_split": [
+     96.32,
+     94.8,
+     96.51,
+     96.47,
+     95.09
+    ],
+    "mean": 95.84,
+    "sd": 0.82,
+    "recorded_C634_per_split": [
+     96.32,
+     94.8,
+     96.51,
+     96.47,
+     95.09
+    ],
+    "recorded_C634_mean": 95.84
+   },
+   "xgboost": {
+    "per_split": [
+     96.42,
+     94.73,
+     96.75,
+     96.43,
+     95.21
+    ],
+    "mean": 95.91,
+    "sd": 0.88,
+    "recorded_C634_per_split": [
+     96.42,
+     94.73,
+     96.75,
+     96.43,
+     95.21
+    ],
+    "recorded_C634_mean": 95.91
+   },
+   "rf": {
+    "per_split": [
+     96.15,
+     93.78,
+     96.5,
+     95.58,
+     95.69
+    ],
+    "mean": 95.54,
+    "sd": 1.05,
+    "recorded_C634_per_split": [
+     96.15,
+     93.78,
+     96.5,
+     95.58,
+     95.69
+    ],
+    "recorded_C634_mean": 95.54
+   }
+  },
+  "frozen_esm150_rf": {
+   "per_split": [
+    93.43,
+    94.79,
+    95.38,
+    97.28,
+    93.57
+   ],
+   "mean": 94.89,
+   "sd": 1.57
+  },
+  "tuned_ensemble_fp32": {
+   "per_split": [
+    99.17,
+    99.85,
+    99.14,
+    99.49,
+    98.67
+   ],
+   "mean": 99.26,
+   "sd": 0.44
+  },
+  "blend": {
+   "per_split": [
+    97.64,
+    98.96,
+    97.84,
+    99.19,
+    97.31
+   ],
+   "mean": 98.19,
+   "sd": 0.84
+  },
+  "paired": {
+   "tuned_vs_lightgbm": {
+    "diffs": [
+     2.85,
+     5.05,
+     2.63,
+     3.02,
+     3.58
+    ],
+    "mean": 3.43,
+    "min": 2.63,
+    "all_positive": true
+   },
+   "tuned_vs_xgboost": {
+    "diffs": [
+     2.75,
+     5.12,
+     2.39,
+     3.06,
+     3.46
+    ],
+    "mean": 3.36,
+    "min": 2.39,
+    "all_positive": true
+   },
+   "tuned_vs_rf": {
+    "diffs": [
+     3.02,
+     6.07,
+     2.64,
+     3.91,
+     2.98
+    ],
+    "mean": 3.72,
+    "min": 2.64,
+    "all_positive": true
+   },
+   "blend_vs_lightgbm": {
+    "diffs": [
+     1.32,
+     4.16,
+     1.33,
+     2.72,
+     2.22
+    ],
+    "mean": 2.35,
+    "min": 1.32,
+    "all_positive": true
+   },
+   "blend_vs_xgboost": {
+    "diffs": [
+     1.22,
+     4.23,
+     1.09,
+     2.76,
+     2.1
+    ],
+    "mean": 2.28,
+    "min": 1.09,
+    "all_positive": true
+   },
+   "blend_vs_rf": {
+    "diffs": [
+     1.49,
+     5.18,
+     1.34,
+     3.61,
+     1.62
+    ],
+    "mean": 2.65,
+    "min": 1.34,
+    "all_positive": true
+   }
+  },
+  "paired_positive_of_30": 30,
+  "paired_positive_of_15_tuned_only": 15,
+  "ecfp4_unparsed": 0,
+  "versions": {
+   "sklearn": "1.9.1",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.2.0"
+  }
+ },
+ "recorded_external_cells_not_recomputed": {
+  "source": "SOTA_CLAIM_2026-11-29.md section 6 (C636)",
+  "E9_1926_peptides_trained_on_nc_hemolytic_finetune_auroc": 0.5903,
+  "E9_per_seed": [
+   0.6094,
+   0.5756,
+   0.5686,
+   0.5808,
+   0.5841
+  ],
+  "E9_frozen_forest_trained_on_nc": 0.5901,
+  "note": "quoted as recorded, not recomputed in this run"
+ }
+}
